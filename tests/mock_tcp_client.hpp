@@ -87,87 +87,87 @@ public:
         return connected;
     }
 
-    ClientResult send_packet(protocol::PacketId type, const void* payload, size_t payload_size) override {
+    ClientResult send_packet([[maybe_unused]] protocol::PacketId type, [[maybe_unused]] const void* payload, [[maybe_unused]] size_t payload_size) override {
         send_packet_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_raw(const void* data, size_t size) override {
+    ClientResult send_raw([[maybe_unused]] const void* data, [[maybe_unused]] size_t size) override {
         send_raw_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_initialize(const protocol::InitializeMessage& msg) override {
+    ClientResult send_initialize([[maybe_unused]] const protocol::InitializeMessage& msg) override {
         send_initialize_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_passphrase(const protocol::PassphraseMessage& msg) override {
+    ClientResult send_passphrase([[maybe_unused]] const protocol::PassphraseMessage& msg) override {
         send_passphrase_msg_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_passphrase(const char* passphrase) override {
+    ClientResult send_passphrase([[maybe_unused]] const char* passphrase) override {
         send_passphrase_str_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_ping(const protocol::PingMessage& msg) override {
+    ClientResult send_ping([[maybe_unused]] const protocol::PingMessage& msg) override {
         send_ping_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_disconnect(const protocol::DisconnectMessage& msg) override {
+    ClientResult send_disconnect([[maybe_unused]] const protocol::DisconnectMessage& msg) override {
         send_disconnect_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_create_access_point(const protocol::CreateAccessPointRequest& request,
-                                            const uint8_t* advertise_data,
-                                            size_t advertise_size) override {
+    ClientResult send_create_access_point([[maybe_unused]] const protocol::CreateAccessPointRequest& request,
+                                            [[maybe_unused]] const uint8_t* advertise_data,
+                                            [[maybe_unused]] size_t advertise_size) override {
         send_create_access_point_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest& request,
-                                                    const uint8_t* advertise_data,
-                                                    size_t advertise_size) override {
+    ClientResult send_create_access_point_private([[maybe_unused]] const protocol::CreateAccessPointPrivateRequest& request,
+                                                    [[maybe_unused]] const uint8_t* advertise_data,
+                                                    [[maybe_unused]] size_t advertise_size) override {
         send_create_access_point_private_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_connect(const protocol::ConnectRequest& request) override {
+    ClientResult send_connect([[maybe_unused]] const protocol::ConnectRequest& request) override {
         send_connect_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_connect_private(const protocol::ConnectPrivateRequest& request) override {
+    ClientResult send_connect_private([[maybe_unused]] const protocol::ConnectPrivateRequest& request) override {
         send_connect_private_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_scan(const protocol::ScanFilterFull& filter) override {
+    ClientResult send_scan([[maybe_unused]] const protocol::ScanFilterFull& filter) override {
         send_scan_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_proxy_data(const protocol::ProxyDataHeader& header,
-                                  const uint8_t* data, size_t data_size) override {
+    ClientResult send_proxy_data([[maybe_unused]] const protocol::ProxyDataHeader& header,
+                                  [[maybe_unused]] const uint8_t* data, [[maybe_unused]] size_t data_size) override {
         send_proxy_data_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_set_accept_policy(const protocol::SetAcceptPolicyRequest& request) override {
+    ClientResult send_set_accept_policy([[maybe_unused]] const protocol::SetAcceptPolicyRequest& request) override {
         send_set_accept_policy_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_set_advertise_data(const uint8_t* data, size_t size) override {
+    ClientResult send_set_advertise_data([[maybe_unused]] const uint8_t* data, [[maybe_unused]] size_t size) override {
         send_set_advertise_data_call_count++;
         return next_send_result;
     }
 
-    ClientResult send_reject(const protocol::RejectRequest& request) override {
+    ClientResult send_reject([[maybe_unused]] const protocol::RejectRequest& request) override {
         send_reject_call_count++;
         return next_send_result;
     }
